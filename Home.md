@@ -22,3 +22,25 @@ DZoneReadPojoMoshi.read1kFromStream      thrpt   15  1157.627 ±  15.874  ops/s
 DZoneReadPojoJohnzon.read1kFromStream    thrpt   15   763.704 ±  13.974  ops/s
 DZoneReadPojoJuneau.read1kFromStream     thrpt   15   719.453 ±  12.431  ops/s
 ```
+
+### Read into `Map`
+
+#### From stream
+
+1000x
+```
+java -Xmx256m -jar target/microbenchmarks.jar ".*DZoneReadMap.*read1kFromStream" -wi 4 -i 5 -f 3
+
+Benchmark                                Mode  Cnt     Score    Error  Units
+DZoneReadMapBoon.read1kFromStream       thrpt   15  2717.751 ± 37.955  ops/s
+DZoneReadMapJackson2x.read1kFromStream  thrpt   15  2192.028 ± 45.062  ops/s
+DZoneReadMapJacksonJr.read1kFromStream  thrpt   15  2127.342 ± 63.606  ops/s
+DZoneReadMapDslJson.read1kFromStream    thrpt   15  1937.666 ± 57.790  ops/s
+DZoneReadMapFastjson.read1kFromStream   thrpt   15  1713.295 ± 29.420  ops/s
+DZoneReadMapGSON.read1kFromStream       thrpt   15  1309.613 ± 69.915  ops/s
+DZoneReadMapJsonMoshi.read1kFromStream  thrpt   15   852.925 ± 14.531  ops/s
+DZoneReadMapJuneau.read1kFromStream     thrpt   15   825.498 ± 11.865  ops/s
+DZoneReadMapJsonParse.read1kFromStream  thrpt   15   811.936 ± 15.072  ops/s
+DZoneReadMapJohnzon.read1kFromStream    thrpt   15   751.017 ± 17.408  ops/s
+DZoneReadMapJsonIO.read1kFromStream     thrpt   15   390.521 ± 18.769  ops/s
+```
